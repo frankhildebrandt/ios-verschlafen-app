@@ -1,0 +1,14 @@
+# Xcode & SwiftPM
+.build/
+.swiftpm/
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+*.xcresult/
+.DS_Store
+*.ipa
+*.xcarchive/
+
+# Unmodified local 24-bit takes. The app resources live in Verschlafen/Sounds.
+/Wecksongs/*.wav
