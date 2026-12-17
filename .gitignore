@@ -12,3 +12,13 @@ xcuserdata/
 
 # Unmodified local 24-bit takes. The app resources live in Verschlafen/Sounds.
 /Wecksongs/*.wav
+
+# Static Astro site and local signing material
+website/node_modules/
+website/.astro/
+website/dist/
+.env
+.env.*
+*.p8
+*.p12
+*.mobileprovision

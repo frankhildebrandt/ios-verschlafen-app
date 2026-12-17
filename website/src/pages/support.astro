@@ -1,0 +1,87 @@
+---
+import Site from '../layouts/Site.astro';
+import { email, privacy, home } from '../site';
+---
+<Site page="Support" title="Support für Verschlafen – Wecker, Snooze und Wecktöne"
+  summary="Hilfe zur iPhone-App Verschlafen. So stellst du Wecker, löst Rätsel, aktivierst Schritte und Schütteln oder erreichst den Support per E-Mail.">
+  <article class="article">
+    <p class="kicker">Verschlafen für iPhone · ab iOS 26</p>
+    <h1>Wie kann ich helfen?</h1>
+    <p class="lead">Schreib mir an <a href={'mailto:' + email}>{email}</a>.</p>
+    <p>Hilfreich sind dein iPhone-Modell, die iOS-Version und eine kurze Beschreibung, was passiert ist.
+      Lass private Angaben wie Weckernamen und Urlaubsdaten auf Screenshots weg.</p>
+    <h2>Den ersten Wecker stellen</h2>
+    <ol>
+      <li>Öffne <strong>Schutz → Wecker erlauben</strong> und bestätige die Anfrage von iOS.</li>
+      <li>Tippe unter <strong>Wecker</strong> auf das Plus. Stelle die <strong>Weckzeit</strong> und die <strong>Verschlafzeit</strong> ein. Ab der zweiten Uhrzeit ist Snooze gesperrt.</li>
+      <li>Wähle die Wochentage, die Weckaufgabe und einen Ton. Sichere den Wecker mit dem Haken und prüfe auf der Startseite die nächste Weckzeit.</li>
+    </ol>
+    <h2>Häufige Fragen</h2>
+    <details id="stopp" open>
+      <summary>Warum klingelt es nach „Stopp“ wieder?</summary>
+      <p>„Stopp“ auf dem Sperrbildschirm beendet den aktuellen Ton. Vor der Verschlafzeit beginnt damit deine Snooze-Pause. Sie endet spätestens zur Verschlafzeit. Ein zweiter Druck während der Pause verlängert sie nicht.</p>
+      <p>Ab der Verschlafzeit oder bei ausgeschaltetem Snooze fordert Verschlafen nach „Stopp“ einen neuen Weckruf für zwei Sekunden später an. Wann der Ton tatsächlich startet, entscheidet iOS. Öffne die Weckansicht und löse die Aufgabe oder erreiche dein Schrittziel. Dann entfallen die weiteren Weckrufe für diesen Termin.</p>
+      <p><a href={home + '#verschlafzeit'}>Snooze an einem Beispiel ausprobieren</a></p>
+    </details>
+    <details id="zeit">
+      <summary>Wie schalte ich Snooze aus?</summary>
+      <p>Wähle beim Bearbeiten des Weckers <strong>Snooze → Aus</strong> oder stelle beide Uhrzeiten gleich ein. Liegt die Verschlafzeit früher als die Weckzeit, gilt sie für den Folgetag. So kannst du auch von 23:55 bis 00:10 Uhr schlummern.</p>
+    </details>
+    <details id="weckton">
+      <summary>Mein Wecker bleibt stumm. Was kann ich prüfen?</summary>
+      <p>Stelle sicher, dass der Wecker aktiv ist, der richtige Tag angezeigt wird und der Zugriff unter <strong>Schutz</strong> erlaubt ist. Prüfe in den iPhone-Einstellungen unter <strong>Töne &amp; Haptik</strong> die Lautstärke für Klingel- und Hinweistöne. Prüfe für die Wiedergabe in der App auch die Medienlautstärke.</p>
+      <p>iOS kann geplante Wecker auch bei aktivem Fokus, im Lautlosmodus und auf dem Sperrbildschirm abspielen. Verstecke die App nicht und sperre sie nicht zusätzlich mit Face ID. Öffne sie nach einer Reise in eine andere Zeitzone erneut und prüfe den nächsten Termin.</p>
+      <p>Mit <strong>Schutz → Echten Wecker testen</strong> kannst du einen hörbaren Test für die nächsten ein bis zwei Minuten stellen. Wähle dafür einen passenden Moment. <strong>Rätsel ausprobieren</strong> bleibt lautlos.</p>
+    </details>
+    <details id="schuetteln">
+      <summary>Kann ich das gesperrte iPhone für Snooze schütteln?</summary>
+      <p>Öffne den Wecker unter <strong>Meine Wecker</strong> und aktiviere unter <strong>Verschlafschutz</strong> die Option <strong>Schütteln für Snooze</strong>. Erlaube den Bewegungszugriff. Teste die Geste unter <strong>Bewegung testen</strong> mit zwei bis drei kurzen Bewegungen.</p>
+      <p>Beim ersten Klingeln kann iOS die App pausiert haben. Dann empfängt sie keine Bewegungsdaten. Tippe vor der Verschlafzeit auf dem Sperrbildschirm auf <strong>Stopp</strong>, um zu schlummern. Läuft der Weckton in der App beim erneuten Sperren weiter, kann Schütteln auch bei gesperrtem Display funktionieren.</p>
+    </details>
+    <details id="schritte">
+      <summary>Wie schalte ich den Wecker mit Schritten aus?</summary>
+      <p>Wähle beim Wecker unter <strong>Verschlafschutz → Ausschalten</strong> die Option <strong>Schritte</strong> oder <strong>Rätsel oder Schritte</strong>. Als Ziel sind 50, 100, 150, 200 oder 300 Schritte möglich. Nimm das iPhone mit und geh erst los, wenn du sicher auf den Beinen bist.</p>
+      <p>Die App zählt ab dem ersten Klingeln. Prüfe bei fehlenden Schritten unter <strong>Einstellungen → Datenschutz &amp; Sicherheit → Bewegung &amp; Fitness</strong> die Freigabe. Fehlt der Zugriff oder ist der Schrittzähler nicht verfügbar, kannst du das Ersatzrätsel lösen.</p>
+    </details>
+    <details id="urlaub">
+      <summary>Wie pausiere ich nur den Arbeitswecker im Urlaub?</summary>
+      <p>Öffne <strong>Urlaub</strong> und lege über das Plus Anfangs- und Enddatum fest. Beide Tage gehören zum Urlaub. Wähle für den Arbeitswecker <strong>Pausieren</strong> und für einen späteren Wecker <strong>Nur im Urlaub</strong>. Mit <strong>Weiterklingeln</strong> bleibt ein Wecker unverändert. Einmalige Wecker gelten auch im Urlaub.</p>
+      <p>Bei Ausnahmen plant die App Termine im Voraus. Unter <strong>Schutz</strong> siehst du, wie weit die Planung reicht. Öffne Verschlafen vor dem letzten angezeigten Termin, damit die App die Planung ergänzen kann.</p>
+    </details>
+    <details id="songs">
+      <summary>Warum höre ich nur einen Teil des Songs?</summary>
+      <p>Wähle bei deinem Wecker einen Wecksong und unter <strong>Sperrbildschirm</strong> die Option <strong>Ganzer Song</strong>. Für einen vollständigen Durchlauf sollten zwischen Weckzeit und Verschlafzeit mehr als sechs Minuten liegen. Snooze und die Verschlafzeit können die Wiedergabe unterbrechen.</p>
+      <p>Die App übergibt die ganze Aufnahme an iOS. Die tatsächliche Spieldauer auf dem Sperrbildschirm bestimmt iOS. Wenn der Song dort gekürzt wird, kannst du stattdessen den kurzen Ausschnitt wählen. In der geöffneten Weckansicht steht der ganze Song zur Verfügung.</p>
+    </details>
+    <details id="vorgaben">
+      <summary>Warum übernimmt mein Wecker die neuen Einstellungen nicht?</summary>
+      <p><strong>Schutz → Standard für neue Wecker</strong> legt die Vorgaben für neue Wecker und Testwecker fest. Du kannst einen vorhandenen Wecker unter <strong>Meine Wecker</strong> einzeln bearbeiten. Schließe vorher eine noch offene Weckaufgabe ab.</p>
+    </details>
+    <h2>Kontakt</h2>
+    <p>Frank Hildebrandt · <a href={'mailto:' + email}>{email}</a></p>
+    <p><a href={privacy}>Wie Verschlafen mit deinen Daten umgeht</a></p>
+  </article>
+</Site>
+
+<script>
+  function showQuestion() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement) target.open = true;
+  }
+  showQuestion();
+  window.addEventListener('hashchange', showQuestion);
+</script>
+<style>
+  ol { padding-left: 1.65rem; color: var(--muted); font-size: 1.07rem; }
+  li { margin-block: .8rem; padding-left: .35rem; }
+  li::marker { color: var(--peach); font-weight: 650; }
+  details { border-top: 1px solid var(--line); }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  details[open] { padding-bottom: .85rem; }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: 1.19rem; line-height: 1.4; padding-block: 1.15rem; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--peach); font-size: 1.55rem; line-height: 1; }
+  summary:hover, details[open] summary { color: var(--peach); }
+  details[open] summary::after { content: "−"; }
+  details p:first-of-type { margin-top: 0; }
+</style>

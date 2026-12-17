@@ -1,0 +1,47 @@
+---
+import { example } from '../snooze.mjs';
+const first = example(18);
+---
+<section class="wrap story" id="verschlafzeit" aria-labelledby="snooze-title">
+  <div>
+    <p class="kicker">Die Verschlafzeit</p>
+    <h2 id="snooze-title">Wann musst du wirklich raus?</h2>
+    <p>Dein Wecker klingelt um 07:00 Uhr. Du darfst jeweils fünf Minuten schlummern. Um 07:20 Uhr ist Schluss, auch wenn du gerade erst auf „Stopp“ getippt hast.</p>
+  </div>
+  <div class="demo">
+    <label for="stop">Du tippst auf „Stopp“ um</label>
+    <output for="stop" id="clock">{first.time}</output>
+    <div id="regler" hidden>
+      <input id="stop" type="range" min="0" max="20" value="18" step="1" aria-valuetext={first.time + ' Uhr'} />
+      <div class="ends"><span>07:00 · Wecker</span><span>07:20 · Verschlafzeit</span></div>
+    </div>
+    <p id="result" aria-live="polite">{first.message}</p>
+  </div>
+</section>
+<script>
+  import { example } from '../snooze.mjs';
+  const slider = document.querySelector<HTMLInputElement>('#stop')!;
+  const clock = document.querySelector<HTMLOutputElement>('#clock')!;
+  const result = document.getElementById('result')!;
+  function showTime() {
+    const { time, message } = example(slider.valueAsNumber);
+    clock.value = time;
+    result.textContent = message;
+    slider.setAttribute('aria-valuetext', time + ' Uhr');
+  }
+  slider.addEventListener('input', showTime);
+  showTime();
+  document.getElementById('regler')!.hidden = false;
+</script>
+<style>
+  .story { padding-block: clamp(4rem, 9vw, 8.5rem); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 9vw, 8rem); align-items: center; }
+  .story p:not(.kicker) { margin-top: 1.4rem; font-size: clamp(1.05rem, 1.6vw, 1.15rem); color: var(--muted); }
+  .demo { text-align: center; background: radial-gradient(ellipse farthest-side, #3d407559, transparent); }
+  label { font-weight: 600; }
+  output { display: block; font: 680 clamp(4.5rem, 9vw, 7rem)/1.2 var(--rounded); font-variant-numeric: tabular-nums; color: var(--peach); letter-spacing: -.05em; }
+  input { display: block; width: 100%; margin: .25rem 0 0; height: 2.75rem; accent-color: var(--peach); cursor: ew-resize; }
+  .ends { display: flex; justify-content: space-between; gap: 1rem; text-align: left; font-size: .88rem; font-weight: 650; color: var(--muted); }
+  .ends span + span { text-align: right; color: var(--peach); }
+  .demo #result { margin-inline: auto; min-height: 4.8em; max-width: 24rem; color: var(--ink); }
+  @media (max-width: 740px) { .story { grid-template-columns: 1fr; padding-top: 3rem; } }
+</style>

@@ -1,0 +1,67 @@
+---
+import { getImage } from 'astro:assets';
+import icon from '../../../Verschlafen/Assets.xcassets/AppIcon.appiconset/AppIcon.png';
+import dawn from '../../../Verschlafen/Assets.xcassets/Morgengrauen.imageset/Morgengrauen.png';
+import { home, support, privacy, repo } from '../site';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  summary: string;
+  page: 'App' | 'Support' | 'Datenschutz';
+}
+
+const { title, summary, page } = Astro.props;
+const links = [{ label: 'App', url: home }, { label: 'Support', url: support }, { label: 'Datenschutz', url: privacy }];
+const favicon = await getImage({ src: icon, width: 128, format: 'png' });
+const cover = await getImage({ src: dawn, width: 1200, format: 'jpg', quality: 87 });
+const canonical = new URL(links.find(item => item.label === page)!.url, Astro.site);
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={summary} />
+    <meta name="theme-color" content="#0b1329" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href={favicon.src} />
+    <link rel="apple-touch-icon" href={favicon.src} />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={summary} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(cover.src, Astro.site)} />
+    <meta property="og:image:alt" content="Die Schlummereule auf einem Ast über den Bergen bei Sonnenaufgang" />
+  </head>
+  <body class:list={[{ landing: page === 'App' }]}>
+    <a class="skip" href="#inhalt">Zum Inhalt</a>
+    <header class="masthead">
+      <div class="wrap bar">
+        <a class="wordmark" href={home} aria-label="Verschlafen – Startseite">
+          <img width="42" height="42" src={favicon.src} alt="" />Verschlafen
+        </a>
+        <nav aria-label="Hauptmenü">
+          {links.map(({ label, url }) => <a href={url} aria-current={page === label ? 'page' : undefined}>{label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main id="inhalt"><slot /></main>
+    <footer>
+      <div class="wrap bar">
+        <div class="signature">
+          <img width="40" height="40" src={favicon.src} alt="" loading="lazy" />
+          <span>Verschlafen<small>© 2026 Frank Hildebrandt</small></span>
+        </div>
+        <nav aria-label="Fußzeile">
+          <a href={support}>Support</a>
+          <a href={privacy}>Datenschutz</a>
+          <a href={repo} rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -2,6 +2,8 @@
 
 # Verschlafen
 
+[Website](https://frankhildebrandt.github.io/ios-verschlafen-app/) · [Support](https://frankhildebrandt.github.io/ios-verschlafen-app/support/) · [Datenschutz](https://frankhildebrandt.github.io/ios-verschlafen-app/datenschutz/)
+
 Ein deutschsprachiger Wecker für das iPhone ab iOS 26. Du bestimmst, wann du aufwachen möchtest und wie lange du höchstens schlummern darfst. Zum Ausschalten löst du ein Rätsel oder gehst mit deinem iPhone zum Beispiel 100 Schritte.
 
 <p>
@@ -68,6 +70,8 @@ Verstecke Verschlafen nicht und aktiviere keine zusätzliche Face-ID-Sperre für
 Normale Wochenpläne wiederholt iOS selbst. Bei Urlaubsausnahmen plant die App abhängig vom verfügbaren Platz bis zu 20 passende Termine pro Wecker vor. **Schutz** zeigt an, wie weit der Plan reicht. Die App aktualisiert ihn beim Öffnen, bei Änderungen und nach Möglichkeit im Hintergrund. Öffne sie nach einem Zeitzonenwechsel oder längerer Pause und prüfe vor dem angezeigten letzten Termin den nächsten Wecker.
 
 ## Projekt und Tests
+
+Die öffentliche [Website](website/) verwendet Astro. Für einen lokalen Build mit Node.js 24 im Verzeichnis `website/` nacheinander `npm ci`, `npm run build` und `npm run check` ausführen. Die [Pages-Konfiguration](.github/workflows/pages.yml) veröffentlicht nur den Inhalt von `website/dist/`. Die Hörproben verwenden die kurzen Ausschnitte aus der App.
 
 Öffne [Verschlafen.xcodeproj](Verschlafen.xcodeproj) in Xcode und wähle das Schema **Verschlafen**. Für die Installation auf einem iPhone ist automatische Signierung mit dem persönlichen Entwicklerteam und der Bundle-ID `io.hildebrandt.verschlafen` eingerichtet. Das Projekt wurde mit Xcode 27.2 gebaut. Eine Entwicklungsinstallation muss vor Ablauf des verwendeten Profils neu signiert werden.
 

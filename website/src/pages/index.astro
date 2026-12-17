@@ -1,0 +1,123 @@
+---
+import { Image } from 'astro:assets';
+import Site from '../layouts/Site.astro';
+import Songs from '../components/Songs.astro';
+import Snooze from '../components/Snooze.astro';
+import { support } from '../site';
+import morning from '../../../Verschlafen/Assets.xcassets/Morgengrauen.imageset/Morgengrauen.png';
+import snooze from '../assets/snooze.png';
+import math from '../assets/math.png';
+import steps from '../assets/steps.png';
+
+const examples = [
+  { title: 'Kurz schlummern', image: snooze, alt: 'Snooze mit vier Minuten und 37 Sekunden Restzeit', text: 'Tippe auf „Stopp“ oder schüttle dein iPhone, wenn du die Bewegungserkennung aktiviert hast.' },
+  { title: 'Ein Rätsel lösen', image: math, alt: 'Matheaufgabe 54 minus 13 nach der Verschlafzeit', text: 'Rechne im Kopf, tippe einen Code ab oder sortiere Zahlen. Du wählst die Schwierigkeit und bis zu fünf Runden.' },
+  { title: 'In Bewegung kommen', image: steps, alt: 'Der Schrittzähler zeigt 73 von 100 Schritten', text: 'Nimm dein iPhone mit auf den Weg zur Kaffeemaschine. Dein Ziel liegt zwischen 50 und 300 Schritten.' }
+];
+---
+<Site page="App" title="Verschlafen – iPhone-Wecker mit Rätseln und Schritten"
+  summary="Du legst fest, wann Schluss mit Snooze ist. Löse ein Rätsel oder geh 100 Schritte. Mit Wecksongs und eigenen Regeln für Wochenende und Urlaub.">
+  <section class="sunrise">
+    <Image class="sky" src={morning} alt="" widths={[820, 1250, 1774]} sizes="(max-width: 700px) 140vw, 100vw"
+      format="webp" quality={87} loading="eager" fetchpriority="high" />
+    <div class="wrap intro">
+      <p class="kicker">Kostenlos für iPhone · ab iOS 26</p>
+      <h1>Nur noch<br /><span>fünf Minuten.</span></h1>
+      <p>Verschlafen lässt dich schlummern, bis du wirklich rausmusst. Dann löst du ein Rätsel oder gehst zum Beispiel 100 Schritte.</p>
+      <a class="button" href="#verschlafzeit">So funktioniert’s <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+  <Snooze />
+  <section class="wrap examples" aria-labelledby="aufstehen">
+    <p class="kicker">Dein Verschlafschutz</p>
+    <h2 id="aufstehen">Wie wirst du wach?</h2>
+    <div class="screens">
+      {examples.map(item => (
+        <figure>
+          <div class="phone">
+            <Image src={item.image} alt={item.alt} widths={[360, 540, 780]} sizes="(max-width: 740px) 65vw, 265px"
+              loading="lazy" format="webp" quality={90} />
+          </div>
+          <figcaption><h3>{item.title}</h3><p>{item.text}</p></figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+  <section class="plan" aria-labelledby="plan">
+    <div class="wrap planning">
+      <div>
+        <p class="kicker">Wochenende &amp; Urlaub</p>
+        <h2 id="plan">Samstag geht’s<br />auch später.</h2>
+        <p>Stell für jeden Wochentag eigene Wecker. Trag deinen Urlaub einmal ein und entscheide, welcher Wecker pausiert, weiterklingelt oder nur im Urlaub aktiv ist.</p>
+        <a href={support + '#urlaub'}>Urlaubsregeln einrichten <span aria-hidden="true">→</span></a>
+      </div>
+      <ul aria-label="Beispiel für einen Wochenplan">
+        <li><span>07:00</span><div>Montag bis Freitag<small>Im Urlaub pausieren</small></div></li>
+        <li><span>09:00</span><div>Samstag und Sonntag<small>Auch im Urlaub</small></div></li>
+        <li><span>09:30</span><div>Urlaubsfrühstück<small>Nur im Urlaub</small></div></li>
+      </ul>
+    </div>
+  </section>
+  <Songs />
+  <aside class="wrap help">
+    <div><h2>Noch Fragen?</h2><p>Hier findest du Tipps zu Alarmen, Schütteln und Wecktönen.</p></div>
+    <a class="button" href={support}>Zum Support <span aria-hidden="true">→</span></a>
+  </aside>
+</Site>
+
+<style>
+  .sunrise { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(42rem, 54vw, 51rem); overflow: hidden; }
+  .sky, .sunrise::after { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; object-fit: cover; object-position: 76% center; }
+  .sunrise::after {
+    content: ""; z-index: -1;
+    background: linear-gradient(90deg, #081126c9, #08112675 43%, transparent 69%),
+                linear-gradient(180deg, #08112699, transparent 26%, transparent 68%, #0b1329);
+  }
+  .intro { padding-block: 8.5rem 5.5rem; }
+  .intro h1 { line-height: 1.02; font-size: clamp(3.2rem, 7.3vw, 6.7rem); }
+  .intro h1 span { color: var(--peach); }
+  .intro p:not(.kicker) { max-width: min(27rem, 50%); margin-block: 1.55rem 2rem; font-size: clamp(1.05rem, 1.68vw, 1.25rem); color: #f0f3ff; font-weight: 500; }
+  .examples { padding-block: 2rem clamp(4.5rem, 10vw, 9.5rem); text-align: center; }
+  .screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.4rem, 4vw, 4rem); margin-top: clamp(2.5rem, 6vw, 5rem); }
+  figure { --light: var(--lilac); }
+  figure:nth-child(2) { --light: var(--peach); }
+  figure:last-child { --light: var(--mint); }
+  .phone {
+    width: min(85%, 265px); margin-inline: auto; overflow: hidden;
+    outline: 1px solid color-mix(in srgb, var(--light), transparent 44%); border: 6px solid #070b16;
+    border-radius: 14.5% / 6.7%; background: #070b16;
+    box-shadow: 0 24px 70px -24px color-mix(in srgb, var(--light), transparent 68%);
+  }
+  figcaption { margin-top: 2rem; }
+  h3 { color: var(--light); }
+  figcaption p, .help p { margin-top: .75rem; color: var(--muted); }
+  .plan { background: var(--paper); color: var(--plum); }
+  .plan .kicker { color: #95411d; }
+  .planning { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 8vw, 6.5rem); align-items: center; padding-block: clamp(4rem, 8vw, 7.5rem); }
+  .planning p:not(.kicker) { margin-block: 1.25rem; font-size: 1.1rem; }
+  .planning a { font-weight: 700; }
+  .planning ul { padding: 0; list-style: none; }
+  .planning li { display: flex; align-items: center; gap: clamp(1.1rem, 3vw, 2.6rem); padding-block: 1.25rem; border-block-start: 1px solid #28223b29; font-weight: 650; }
+  .planning li:last-child { border-block-end: 1px solid #28223b29; }
+  .planning li span { font: 680 clamp(2.25rem, 4.65vw, 3.8rem)/1 var(--rounded); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+  .planning small { display: block; color: #79432c; font-weight: 500; font-size: .93rem; }
+  .help { border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 1.8rem; flex-wrap: wrap; padding-block: clamp(3.5rem, 6vw, 5rem); }
+  .help h2 { font-size: clamp(2rem, 4vw, 2.6rem); }
+  @media (max-width: 740px) {
+    .sunrise { display: block; min-height: 0; }
+    .intro { padding-block: 7rem 0; }
+    .intro h1 { font-size: clamp(2.55rem, 11.6vw, 4.2rem); }
+    .intro p:not(.kicker) { max-width: 28rem; margin-block: 1.15rem 1.45rem; }
+    .sky { position: relative; margin-top: -1rem; inset: auto; height: auto; grid-area: art; width: 100%; aspect-ratio: 1.48; object-position: right; }
+    .sunrise { display: grid; grid-template-areas: "intro" "art"; }
+    .intro { grid-area: intro; }
+    .sunrise::after { grid-area: art; top: -1.1rem; height: calc(100% + 1.2rem); background: linear-gradient(#0b1329 0%, transparent 27%, transparent 75%, #0b1329); }
+    .screens, .planning { grid-template-columns: 1fr; }
+    .screens { gap: 3.8rem; }
+    .phone { width: min(68%, 245px); }
+    .screens figure { max-width: 24rem; margin: auto; }
+    .planning li { padding-block: 1rem; }
+    .planning li div { margin-left: auto; text-align: right; }
+  }
+  @media (max-width: 365px) { .intro { padding-top: 7.75rem; } }
+</style>

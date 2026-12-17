@@ -1,0 +1,43 @@
+---
+import Site from '../layouts/Site.astro';
+import { email, support } from '../site';
+---
+<Site page="Datenschutz" title="Datenschutz – Verschlafen für iPhone"
+  summary="Wie Verschlafen Wecker, Urlaubszeiten und Bewegung auf dem iPhone verarbeitet und welche Daten bei Support und Website anfallen.">
+  <article class="article">
+    <p class="kicker">Verschlafen · Stand 17. Dezember 2026</p>
+    <h1>Datenschutz</h1>
+    <p class="lead">Die App funktioniert ohne Konto. Verschlafen überträgt deine Wecker, Urlaubszeiten und Bewegungsdaten weder an mich noch an einen Analysedienst.</p>
+
+    <h2>Wer ist verantwortlich?</h2>
+    <p>Frank Hildebrandt<br />Kontakt für Datenschutz und Support <br /><a href={'mailto:' + email}>{email}</a></p>
+
+    <h2>Was auf deinem iPhone passiert</h2>
+    <ul>
+      <li><strong>Wecker und Urlaub.</strong> Verschlafen speichert Weckernamen, Uhrzeiten, Wiederholungen, Urlaubstage, Töne, Einstellungen und noch offene Weckaufgaben im lokalen App-Speicher. So kann die App auch nach einem Neustart weiterplanen.</li>
+      <li><strong>Weckerfreigabe.</strong> Wenn du den Zugriff erlaubst, übergibt die App geplante Weckrufe mit Zeit, Bezeichnung und Ton an Apples Weckerfunktion AlarmKit. Der Name eines Weckers kann auf dem Sperrbildschirm erscheinen.</li>
+      <li><strong>Bewegung.</strong> Wenn du Schritte oder Schütteln nutzt, wertet Verschlafen je nach Einstellung Schrittzahlen oder Beschleunigungswerte über iOS aus. Damit erkennt die App die Schlummergeste und prüft das Schrittziel. Sie speichert keine Schrittzahlen oder Sensoraufzeichnungen. Ohne Freigabe kannst du ein Rätsel lösen und die Snooze-Taste verwenden.</li>
+      <li><strong>Rätsel und Musik.</strong> Aufgaben entstehen auf dem iPhone. Die Töne und Songs sind in der App enthalten. Für die Wiedergabe ist kein Streaming nötig.</li>
+    </ul>
+    <p>Die App enthält keine Werbung, keine Analyse- oder Tracking-Dienste und keine eigene Cloud-Synchronisierung.</p>
+
+    <h2>Freigaben und Löschen</h2>
+    <p>Wecker und Urlaubszeiträume kannst du in der App ändern oder löschen. Berechtigungen lassen sich in den iPhone-Einstellungen widerrufen. Ohne Weckerfreigabe kann Verschlafen keine neuen Systemwecker planen.</p>
+    <p>Wenn du die App vollständig löschst, entfernt iOS auch ihren lokalen Speicher. Beim Auslagern bleiben App-Daten erhalten. Abhängig von deinen Einstellungen können App-Daten in einer Gerätesicherung enthalten sein. Apple erklärt, <a href="https://support.apple.com/de-de/108922">wie du iCloud-Backups verwaltest</a>.</p>
+
+    <h2>Wenn du mir schreibst</h2>
+    <p>Eine <a href={support}>Supportanfrage</a> ist freiwillig. Erst wenn du eine E-Mail abschickst, erhalte ich über den E-Mail-Dienst deine Absenderadresse, den Inhalt und etwaige Anhänge. Ich verwende sie zur Bearbeitung deiner Anfrage. Bitte sende nur die Angaben, die dafür erforderlich sind.</p>
+    <p>Je nach Anliegen dient die Verarbeitung der Erfüllung einer Vereinbarung oder meinem berechtigten Interesse, Fragen und technische Probleme zu klären (Art. 6 Abs. 1 Buchst. b oder f DSGVO). Die Korrespondenz wird gelöscht, sobald sie für die Bearbeitung und mögliche Rückfragen nicht mehr erforderlich ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+
+    <h2>Website und Hörproben</h2>
+    <p>Diese Website liegt bei GitHub Pages. Beim Abruf erhält GitHub technisch notwendige Verbindungsdaten, darunter deine IP-Adresse. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub protokolliert die IP-Adresse für Sicherheitszwecke</a>. Die Website setzt selbst keine Analyse-Cookies und lädt keine externen Schriftarten oder Werbeinhalte. Die Hörproben liegen ebenfalls bei GitHub Pages.</p>
+    <p>Die Bereitstellung dient meinem berechtigten Interesse, Informationen und Hilfe zur App zuverlässig zugänglich zu machen (Art. 6 Abs. 1 Buchst. f DSGVO). Hinweise zu GitHubs Verantwortlichkeit, Verarbeitung außerhalb der EU, Speicherdauer und Schutzmaßnahmen findest du in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+
+    <h2>Apple und TestFlight</h2>
+    <p>Für den App Store, TestFlight, freiwillig geteilte Diagnoseinformationen und Geräte-Backups gelten die jeweiligen <a href="https://www.apple.com/de/legal/privacy/">Datenschutzhinweise von Apple</a>. Während eines Betatests kann Apple dem Entwickler über TestFlight etwa Absturzberichte, Nutzungsstatistiken sowie von dir gesendetes Feedback und Screenshots bereitstellen.</p>
+
+    <h2>Deine Rechte</h2>
+    <p>Nach der <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679">Datenschutz-Grundverordnung</a> kannst du je nach Voraussetzungen Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit verlangen. Du kannst einer Verarbeitung aufgrund berechtigter Interessen aus Gründen deiner besonderen Situation widersprechen. Eine Einwilligung kannst du jederzeit für die Zukunft widerrufen.</p>
+    <p>Schreib dafür an <a href={'mailto:' + email}>{email}</a>. Du kannst dich außerdem bei einer Datenschutzaufsichtsbehörde beschweren.</p>
+  </article>
+</Site>
