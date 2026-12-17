@@ -31,6 +31,10 @@ for (const page of filenames) {
     }
   });
 }
+test('App Store links open the relevant sections', () => {
+  assert.match(read('support/index.html'), /id="bedienungshilfen"/);
+  assert.match(read('datenschutz/index.html'), /id="freigaben"/);
+});
 test('Only three on-demand song previews are embedded', () => {
   const sources = [...read('index.html').matchAll(/<audio[^>]*preload="none"[^>]*src="([^"]+)"/g)];
   assert.equal(sources.length, 3);
