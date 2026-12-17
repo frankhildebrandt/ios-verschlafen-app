@@ -4,6 +4,8 @@
 
 [Website](https://frankhildebrandt.github.io/ios-verschlafen-app/) · [Support](https://frankhildebrandt.github.io/ios-verschlafen-app/support/) · [Datenschutz](https://frankhildebrandt.github.io/ios-verschlafen-app/datenschutz/)
 
+[Deutsche App-Store-Texte und Screenshots](AppStore/) · [Aufnahmen im Simulator vorbereiten](Tools/StoreCapture/)
+
 Ein deutschsprachiger Wecker für das iPhone ab iOS 26. Du bestimmst, wann du aufwachen möchtest und wie lange du höchstens schlummern darfst. Zum Ausschalten löst du ein Rätsel oder gehst mit deinem iPhone zum Beispiel 100 Schritte.
 
 <p>

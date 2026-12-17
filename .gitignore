@@ -22,3 +22,8 @@ website/dist/
 *.p8
 *.p12
 *.mobileprovision
+
+# Local Apple review and beta materials
+/AppStore/Review/
+/AppStore/TestFlight/
+/AppStore/Private/
